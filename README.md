@@ -26,7 +26,7 @@ plan is [docs/spaces-plan.md](docs/spaces-plan.md).
 - The editor is the stompbox faceplate (see [Faceplate](#faceplate)), a first
   pass whose look waits for Paul's sign-off. It carries every control. The
   host can resize it, and on Linux it has the first-frame guard.
-- The release workflow is in place; no release has been published yet. Later
+- The release build workflow is in place; no build has been published yet. Later
   machines and features (hold/freeze, trails, kill-dry, presets) follow as
   Paul picks them.
 
@@ -127,8 +127,9 @@ SPACES_EVIDENCE_DIR=/tmp/machine-evidence \
 
 ## Install
 
-Pre-compiled builds are available on Gumroad once Paul publishes one (none
-yet); the source stays here under GPL-3.0-or-later. Each build has:
+Pre-compiled builds are available on [Gumroad](https://clisten4.gumroad.com)
+once Paul publishes one (none yet); the source stays here under
+GPL-3.0-or-later. Each build has:
 
 - `Spaces-<version>-linux-x86_64.zip`: Linux, x86_64.
 - `Spaces-<version>-macos-universal.zip`: macOS, Apple Silicon and Intel.
@@ -178,13 +179,13 @@ install directory, so on Linux point the install at `~/.clap`:
 CLAPINS="$HOME/.clap" cargo aura install --clap --release
 ```
 
-**Releases** come from `.github/workflows/release.yml`: pushing a `v*` tag
-builds both zips, validates them with clap-validator, keeps them with
-`SHA256SUMS` as a workflow artifact for 90 days, and creates a GitHub Release
-with notes only (no files attached). Only Paul pushes release tags. A manual
-run of the workflow, or a pull request that changes it or
-`tools/package-macos.sh`, builds the same files as a workflow artifact without
-releasing anything.
+**Release builds** come from `.github/workflows/release.yml`: pushing a `v*`
+tag builds both zips, validates them with clap-validator and keeps them with
+`SHA256SUMS` as a workflow artifact for 90 days. Compiled builds are published
+on [Gumroad](https://clisten4.gumroad.com) only; the source is here under
+GPL-3.0-or-later. Only Paul pushes release tags. A manual run of the workflow,
+or a pull request that changes it or `tools/package-macos.sh`, builds the same
+files.
 
 ## Linux editor: the first-frame guard
 
